@@ -8,7 +8,7 @@ library(CIMLR)
 
 source("R/combine_kernels2.R")
 load("R/geneRegroup_pathway_igraph.RData")
-load("data/TCGA_LGG.RData")
+load("data/exampledata.RData")
 
 # Set parameters
 tune <- 0.5
@@ -17,9 +17,9 @@ alpha <- 0.5
 K_range <- 2:8
 
 # Z-score normalization (samples x features)
-SXmRNA <- standardNormalization(as.matrix(TCGA_LGGmRNA))
-SXmethy <- standardNormalization(as.matrix(TCGA_LGGmethy))
-SXmiRNA <- standardNormalization(as.matrix(TCGA_LGGmiRNA))
+SXmRNA <- standardNormalization(as.matrix(mRNA_sub))
+SXmethy <- standardNormalization(as.matrix(methy_sub))
+SXmiRNA <- standardNormalization(as.matrix(miRNA_sub))
 
 # Pathway-induced kernels
 
